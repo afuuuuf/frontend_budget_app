@@ -1,10 +1,12 @@
-import {
-  DEFAULT_CURRENCY,
-  DEFAULT_LOCALE,
-  API_MONEY_IN_CENTS,
-} from "@/constants/app";
+import { DEFAULT_LOCALE, API_MONEY_IN_CENTS } from "@/constants/app";
+import { DEFAULT_CURRENCY } from "@/constants/currencies";
 
 const formatters = new Map();
+
+let activeCurrency = DEFAULT_CURRENCY;
+export const setActiveCurrency = (code) => {
+  activeCurrency = code || DEFAULT_CURRENCY;
+};
 
 function getFormatter(currency, decimals) {
   const key = `${currency}:${decimals}`;
@@ -28,7 +30,7 @@ function getFormatter(currency, decimals) {
  */
 export function formatCurrency(
   amount,
-  { currency = DEFAULT_CURRENCY, decimals = 2, signed = false } = {},
+  { currency = activeCurrency, decimals = 2, signed = false } = {},
 ) {
   const n = Number(amount) || 0;
   const digits = decimals === "auto" ? (Number.isInteger(n) ? 0 : 2) : decimals;
@@ -50,7 +52,7 @@ export const fromApiMoney = (value) => {
 };
 
 // "$" for USD, "RM" for MYR, and so on.
-export function getCurrencySymbol(currency = DEFAULT_CURRENCY) {
+export function getCurrencySymbol(currency = activeCurrency) {
   return (
     new Intl.NumberFormat(DEFAULT_LOCALE, { style: "currency", currency })
       .formatToParts(0)

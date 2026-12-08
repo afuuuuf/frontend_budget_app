@@ -1,5 +1,5 @@
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import { useDeleteTransaction } from "@/hooks/useDeleteTransaction";
+import { useDeleteTransaction } from "@/hooks/transactions/useDeleteTransaction";
 
 // Pass the transaction to delete to open it, or null to keep it closed.
 // Used by both the list and the detail page, so the delete flow lives in one place.

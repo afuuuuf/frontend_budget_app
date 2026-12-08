@@ -13,7 +13,7 @@ export function useLogin() {
   return useMutation({
     mutationFn: authService.login,
     onSuccess: (data, variables) => {
-      login(data.access_token, { email: variables.email });
+      login(data.access_token, { email: variables.email }, data.refresh_token);
       navigate(ROUTES.home, { replace: true });
     },
     onError: (error) => {

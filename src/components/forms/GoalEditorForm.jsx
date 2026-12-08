@@ -1,4 +1,3 @@
-import { DEFAULT_CURRENCY } from "@/constants/app";
 import { inferGoalIconKey } from "@/constants/goalIcons";
 import { GOAL_NAME_MAX_LENGTH, STATUS_OPTIONS } from "@/constants/savings";
 import { addDays, toIsoDate } from "@/utils/timeUtil";
@@ -8,6 +7,7 @@ import { AmountInput } from "@/components/ui/AmountInput";
 import { CategorySelect } from "@/components/ui/CategorySelect";
 import { Input } from "@/components/ui/Input";
 import { getGoalIcon } from "@/components/savings/goalIcons";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 
 const TOMORROW = () => toIsoDate(addDays(new Date(), 1));
 
@@ -22,6 +22,7 @@ export function GoalEditorForm({
   aside,
 }) {
   const isEdit = mode === "edit";
+  const { currency } = useCurrentUser();
   const {
     register,
     handleSubmit,
@@ -64,7 +65,7 @@ export function GoalEditorForm({
             label="Target amount"
             htmlFor="targetAmount"
             error={errors.targetAmount?.message}
-            hint={`${DEFAULT_CURRENCY} · How much would you like to save?`}
+            hint={`${currency} · How much would you like to save?`}
           >
             <AmountInput
               id="targetAmount"

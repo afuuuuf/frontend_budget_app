@@ -1,8 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { FiMoreHorizontal, FiPlus, FiRepeat } from "react-icons/fi";
 import { ROUTES } from "@/constants/routes";
-import { useGoalContributions } from "@/hooks/useGoalContributions";
-import { useSavingsGoal } from "@/hooks/useSavingsGoal";
+import { useGoalContributions } from "@/hooks/savings/useGoalContributions";
+import { useSavingsGoal } from "@/hooks/savings/useSavingsGoal";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
 import { formatCurrency } from "@/utils/moneyUtil";
 import { sumContributionsInMonth } from "@/utils/savingsUtil";
@@ -59,7 +59,11 @@ export default function SavingsGoalDetailPage() {
       </PageHeader>
 
       {goalQuery.isPending && (
-        <div role="status" aria-label="Loading your goal" className="grid gap-6 lg:grid-cols-[0.9fr_1.6fr]">
+        <div
+          role="status"
+          aria-label="Loading your goal"
+          className="grid gap-6 lg:grid-cols-[0.9fr_1.6fr]"
+        >
           <Skeleton className="h-[480px]" />
           <Skeleton className="h-[420px]" />
         </div>

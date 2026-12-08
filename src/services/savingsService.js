@@ -40,7 +40,7 @@ const contributionsPath = (id) =>
 export const savingsService = {
   async getGoals() {
     const { data } = await apiClient.get(API_PATHS.savings);
-    return data.items.map(toGoal);
+    return data.goals.map(toGoal);
   },
 
   async getGoal(id) {
@@ -84,7 +84,7 @@ export const savingsService = {
 
   async getContributions(goalId) {
     const { data } = await apiClient.get(contributionsPath(goalId));
-    return data.items.map(toContribution);
+    return data.contributions.map(toContribution);
   },
 
   // The API answers with the new contribution and the goal with its updated totals.

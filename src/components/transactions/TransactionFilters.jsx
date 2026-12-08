@@ -21,7 +21,7 @@ export function TransactionFilters({ filters, onChange }) {
           id="transaction-search"
           value={filters.search}
           onChange={(event) => onChange({ search: event.target.value })}
-          placeholder="Merchant, category or description"
+          placeholder="Search by description"
           autoComplete="off"
           adornment={<FiSearch aria-hidden="true" size={18} />}
         />

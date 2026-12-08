@@ -108,7 +108,7 @@ export function BudgetTable({ budgets, year, month, monthValue }) {
                   </td>
                   <td className="px-6 py-5 text-right">
                     <Link
-                      to={`${ROUTES.budgetEdit(budget.category)}?month=${monthValue}`}
+                      to={`${ROUTES.budgetEdit(budget.id)}?month=${monthValue}`}
                       aria-label={`Edit ${label} budget`}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline"
                     >

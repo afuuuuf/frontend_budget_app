@@ -1,9 +1,9 @@
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
 import { ROUTES } from "@/constants/routes";
-import { useDashboard } from "@/hooks/useDashboard";
+import { useDashboard } from "@/hooks/dashboard/useDashboard";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
-import { getFirstName } from "@/utils/userUtil";
 import {
   formatPeriodRange,
   getCurrentMonth,
@@ -21,6 +21,7 @@ import { SavingsSummaryCard } from "@/components/dashboard/SavingsSummaryCard";
 
 export default function HomePage() {
   const { user } = useAuth();
+  const { firstName } = useCurrentUser();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -41,7 +42,7 @@ export default function HomePage() {
   return (
     <div className="space-y-6">
       <DashboardHeader
-        name={getFirstName(user?.email)}
+        name={firstName}
         year={year}
         month={month}
         onMonthChange={handleMonthChange}

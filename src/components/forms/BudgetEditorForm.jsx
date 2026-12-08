@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { FiInfo } from "react-icons/fi";
-import { DEFAULT_CURRENCY } from "@/constants/app";
 import { BUDGET_CATEGORIES } from "@/constants/categories";
 import { budgetCreateSchema, budgetEditSchema } from "@/schemas/budgetSchemas";
 import { formatEnumLabel } from "@/utils/enumUtil";
@@ -10,12 +9,14 @@ import { FormField } from "@/components/ui/FormField";
 import { AmountInput } from "@/components/ui/AmountInput";
 import { CategorySelect } from "@/components/ui/CategorySelect";
 import { PeriodTabs } from "@/components/ui/PeriodTabs";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 
 // One form for both screens. `mode` is "create" or "edit".
 // `aside` is a function that receives the live form values and returns the right-hand column.
 export function BudgetEditorForm({
   mode,
   category,
+  defaultCycle = "MONTHLY",
   defaultAmount = "",
   existingCategories = [],
   periodLabel,
@@ -26,6 +27,7 @@ export function BudgetEditorForm({
   onCancel,
   aside,
 }) {
+  const { currency } = useCurrentUser();
   const isCreate = mode === "create";
   const firstFree =
     BUDGET_CATEGORIES.find((c) => !existingCategories.includes(c)) ?? "";
@@ -34,16 +36,25 @@ export function BudgetEditorForm({
     register,
     handleSubmit,
     watch,
+    setValue,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(isCreate ? budgetCreateSchema : budgetEditSchema),
     defaultValues: isCreate
-      ? { category: firstFree, amount: "" }
-      : { amount: defaultAmount },
+      ? {
+          category: firstFree,
+          amount: "",
+          budget_cycle: "MONTHLY",
+        }
+      : {
+          amount: defaultAmount,
+          budget_cycle: defaultCycle,
+        },
   });
 
   const values = watch();
   const selected = isCreate ? values.category : category;
+  const period = watch("budget_cycle");
 
   const categoryOptions = isCreate
     ? [
@@ -66,7 +77,15 @@ export function BudgetEditorForm({
       <p className="mb-2 text-sm font-semibold text-ink">
         Budget type / period
       </p>
-      <PeriodTabs />
+      <PeriodTabs
+        value={period}
+        onChange={(value) =>
+          setValue("budget_cycle", value, {
+            shouldValidate: true,
+            shouldDirty: true,
+          })
+        }
+      />
       <p className="mt-3 text-[13px] text-slate">{periodLabel}</p>
     </div>
   );
@@ -99,8 +118,8 @@ export function BudgetEditorForm({
       error={errors.amount?.message}
       hint={
         isCreate
-          ? `${DEFAULT_CURRENCY} · Resets at the start of each month.`
-          : `${DEFAULT_CURRENCY} · Changes apply to this month's budget.`
+          ? `${currency} · Resets at the start of each month.`
+          : `${currency} · Changes apply to this month's budget.`
       }
     >
       <AmountInput

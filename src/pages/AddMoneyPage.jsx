@@ -1,8 +1,8 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
-import { useAddContribution } from "@/hooks/useAddContribution";
-import { useContributionForm } from "@/hooks/useContributionForm";
-import { useSavingsGoal } from "@/hooks/useSavingsGoal";
+import { useAddContribution } from "@/hooks/savings/useAddContribution";
+import { useContributionForm } from "@/hooks/savings/useContributionForm";
+import { useSavingsGoal } from "@/hooks/savings/useSavingsGoal";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
 import { parseMoneyInput } from "@/utils/moneyUtil";
 import { Card } from "@/components/ui/Card";

@@ -3,6 +3,8 @@ import { API_PATHS } from "@/constants/api";
 import { TRANSACTION_FLOW } from "@/enums";
 import { formatEnumLabel } from "@/utils/enumUtil";
 import { fromApiMoney, toApiMoney } from "@/utils/moneyUtil";
+import { getMonthEnum } from "@/utils/timeUtil";
+import { PAGE_SIZE } from "@/constants/transactions";
 import { buildDetailPath } from "./commonService";
 
 export function toTransaction(raw) {
@@ -13,17 +15,42 @@ export function toTransaction(raw) {
     description: raw.description,
     title: raw.description?.trim() || formatEnumLabel(raw.category),
     category: raw.category,
-    flow: raw.transactionFlow,
-    amount: raw.transactionFlow === TRANSACTION_FLOW.INCOME ? amount : -amount,
+    flow: raw.transaction_flow,
+    amount: raw.transaction_flow === TRANSACTION_FLOW.INCOME ? amount : -amount,
     createdAt: raw.created_at,
     updatedAt: raw.updated_at,
   };
 }
 
 export const transactionService = {
-  async getTransactions() {
-    const { data } = await apiClient.get(API_PATHS.transactions);
-    return data.map(toTransaction);
+  // The API filters and pages on the server and answers { items, total, page, size }.
+  // Empty filters are dropped (axios skips undefined params). `page` starts at 0.
+  async getTransactions({
+    year,
+    month,
+    flow,
+    category,
+    q,
+    page = 0,
+    size = PAGE_SIZE,
+  }) {
+    const { data } = await apiClient.get(API_PATHS.transactions, {
+      params: {
+        year,
+        month: getMonthEnum(month),
+        flow: flow || undefined,
+        category: category || undefined,
+        q: q?.trim() || undefined,
+        page,
+        size,
+      },
+    });
+    return {
+      items: data.items.map(toTransaction),
+      total: data.total,
+      page: data.page,
+      size: data.size,
+    };
   },
 
   async getTransaction(id) {
@@ -38,7 +65,7 @@ export const transactionService = {
       description,
       amount: toApiMoney(amount),
       category,
-      transactionFlow,
+      transaction_flow: transactionFlow,
     });
     return toTransaction(data);
   },

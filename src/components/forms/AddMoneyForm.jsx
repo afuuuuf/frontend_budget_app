@@ -1,5 +1,4 @@
 import { FiCreditCard } from "react-icons/fi";
-import { DEFAULT_CURRENCY } from "@/constants/app";
 import { formatCurrency, parseMoneyInput } from "@/utils/moneyUtil";
 import { formatFullDate } from "@/utils/timeUtil";
 import { FormField } from "@/components/ui/FormField";
@@ -7,6 +6,7 @@ import { FormActions } from "@/components/ui/FormActions";
 import { AmountInput } from "@/components/ui/AmountInput";
 import { Input } from "@/components/ui/Input";
 import { getGoalIcon } from "@/components/savings/goalIcons";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 
 // `form` comes from useContributionForm(); `aside` is the preview column, already built.
 export function AddMoneyForm({
@@ -26,6 +26,7 @@ export function AddMoneyForm({
 
   const Icon = getGoalIcon(goal.icon);
   const amount = parseMoneyInput(watch("amount"));
+  const { currency } = useCurrentUser();
 
   return (
     <form
@@ -52,7 +53,7 @@ export function AddMoneyForm({
             label="Amount to add"
             htmlFor="amount"
             error={errors.amount?.message}
-            hint={`${DEFAULT_CURRENCY} · One-time contribution`}
+            hint={`${currency} · One-time contribution`}
           >
             <AmountInput
               id="amount"

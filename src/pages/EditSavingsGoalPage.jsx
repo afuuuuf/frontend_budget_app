@@ -1,6 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
-import { useSavingsGoal } from "@/hooks/useSavingsGoal";
+import { useSavingsGoal } from "@/hooks/savings/useSavingsGoal";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
