@@ -80,7 +80,9 @@ export function BudgetTable({ budgets, year, month, monthValue }) {
                     </div>
                   </td>
                   <td className="px-6 py-5">
-                    <p className="text-sm text-ink">Monthly</p>
+                    <p className="text-sm text-ink">
+                      {formatEnumLabel(budget.budget_cycle)}
+                    </p>
                     <p className="text-xs text-slate">
                       {formatShortMonthYear(year, month)}
                     </p>
