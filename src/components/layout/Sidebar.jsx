@@ -11,9 +11,9 @@ import {
 import { ROUTES } from "@/constants/routes";
 import { APP_MOTTO } from "@/constants/app";
 import { useAuth } from "@/context/AuthContext";
-import { getDisplayName, getInitials } from "@/utils/userUtil";
 import { BrandBadge } from "@/components/ui/BrandBadge";
 import { SeedlingIcon } from "@/components/ui/SeedlingIcon";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 
 const NAV_ITEMS = [
   { to: ROUTES.home, label: "Home", icon: FiHome, end: true },
@@ -23,7 +23,8 @@ const NAV_ITEMS = [
 ];
 
 function UserMenu() {
-  const { user, logout } = useAuth();
+  const { logout } = useAuth();
+  const { fullName, initials } = useCurrentUser();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -41,7 +42,7 @@ function UserMenu() {
     };
   }, [open]);
 
-  const name = getDisplayName(user?.email) || "Your account";
+  const name = fullName || "Your account";
 
   return (
     <div ref={ref} className="relative border-t border-mist px-4 py-4">
@@ -64,7 +65,7 @@ function UserMenu() {
         className="flex w-full items-center gap-3 rounded-lg text-left"
       >
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime text-xs font-semibold text-primary">
-          {getInitials(user?.email)}
+          {initials}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-semibold text-ink">

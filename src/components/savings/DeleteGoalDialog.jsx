@@ -1,5 +1,5 @@
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import { useDeleteSavingsGoal } from "@/hooks/useDeleteSavingsGoal";
+import { useDeleteSavingsGoal } from "@/hooks/savings/useDeleteSavingsGoal";
 
 // Pass the goal to delete to open it, or null to keep it closed.
 export function DeleteGoalDialog({ goal, onClose, onDeleted }) {

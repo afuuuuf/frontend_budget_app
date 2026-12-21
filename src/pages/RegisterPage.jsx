@@ -1,14 +1,15 @@
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { RegisterForm } from "@/components/forms/RegisterForm";
-import { useRegister } from "@/hooks/useRegister";
+import { useRegister } from "@/hooks/auth/useRegister";
 import { ROUTES } from "@/constants/routes";
 import { APP_TAGLINE } from "@/constants/app";
 
 export default function RegisterPage() {
   const { mutate, isPending } = useRegister();
 
-  // The API only needs email + password; confirmPassword is a UI-only field.
-  const handleSubmit = ({ email, password }) => mutate({ email, password });
+  // confirmPassword is a UI-only field; everything else goes to the API.
+  const handleSubmit = ({ confirmPassword: _confirmPassword, ...values }) =>
+    mutate(values);
 
   return (
     <AuthLayout

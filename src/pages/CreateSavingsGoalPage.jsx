@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
-import { useCreateSavingsGoal } from "@/hooks/useCreateSavingsGoal";
-import { useGoalForm } from "@/hooks/useGoalForm";
+import { useCreateSavingsGoal } from "@/hooks/savings/useCreateSavingsGoal";
+import { useGoalForm } from "@/hooks/savings/useGoalForm";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { GoalEditorForm } from "@/components/forms/GoalEditorForm";
 import { CreateGoalAside } from "@/components/savings/CreateGoalAside";

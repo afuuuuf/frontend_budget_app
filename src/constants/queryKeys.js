@@ -1,10 +1,12 @@
 export const queryKeys = {
+  userInfo: ["user-info"],
   dashboard: (year, month) => ["dashboard", year, month],
   dashboardAll: ["dashboard"],
   budgets: (year, month) => ["budgets", year, month],
+  budget: (id) => ["budgets", "detail", id],
   budgetsAll: ["budgets"],
-  // The list holds every transaction; the month is picked on the client (see useTransactions).
   transactions: ["transactions", "list"],
+  transactionList: (params) => ["transactions", "list", params],
   transaction: (id) => ["transactions", "detail", id],
   transactionsAll: ["transactions"],
   savingsGoals: ["savings", "goals"],

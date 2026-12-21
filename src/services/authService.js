@@ -2,14 +2,22 @@ import { apiClient } from '@/libs/apiClient'
 import { API_PATHS } from '@/constants/api'
 
 export const authService = {
-  // Assumes JSON body { email, password } and a response like { access_token, token_type }.
+  // Body { email, password }; answers { access_token, refresh_token, token_type }.
   async login({ email, password }) {
     const { data } = await apiClient.post(API_PATHS.login, { email, password })
     return data
   },
 
-  async register({ email, password }) {
-    const { data } = await apiClient.post(API_PATHS.register, { email, password })
+  // The API reads snake_case and rejects unknown fields, so only these six keys go out.
+  async register({ email, password, username, firstName, lastName, currency }) {
+    const { data } = await apiClient.post(API_PATHS.register, {
+      email,
+      password,
+      username,
+      first_name: firstName,
+      last_name: lastName,
+      currency,
+    })
     return data
   },
 }

@@ -1,6 +1,6 @@
 import { AuthLayout } from "@/components/layout/AuthLayout";
 import { LoginForm } from "@/components/forms/LoginForm";
-import { useLogin } from "@/hooks/useLogin";
+import { useLogin } from "@/hooks/auth/useLogin";
 import { ROUTES } from "@/constants/routes";
 import { APP_NAME } from "@/constants/app";
 

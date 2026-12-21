@@ -1,11 +1,10 @@
-// Only Monthly exists in the backend today; Weekly and Yearly are shown but switched off.
 const OPTIONS = [
-  { value: "WEEKLY", label: "Weekly", enabled: false },
+  { value: "WEEKLY", label: "Weekly", enabled: true },
   { value: "MONTHLY", label: "Monthly", enabled: true },
-  { value: "YEARLY", label: "Yearly", enabled: false },
+  { value: "YEARLY", label: "Yearly", enabled: true },
 ];
 
-export function PeriodTabs({ value = "MONTHLY" }) {
+export function PeriodTabs({ value = "MONTHLY", onChange }) {
   return (
     <div
       role="radiogroup"
@@ -14,6 +13,7 @@ export function PeriodTabs({ value = "MONTHLY" }) {
     >
       {OPTIONS.map((option) => {
         const selected = option.value === value;
+
         return (
           <button
             key={option.value}
@@ -22,10 +22,13 @@ export function PeriodTabs({ value = "MONTHLY" }) {
             aria-checked={selected}
             disabled={!option.enabled}
             title={option.enabled ? undefined : "Coming soon"}
+            onClick={() => onChange?.(option.value)}
             className={`h-11 rounded-lg text-sm transition-colors ${
               selected
                 ? "bg-surface font-semibold text-primary shadow-sm"
-                : "cursor-not-allowed text-slate"
+                : option.enabled
+                  ? "cursor-pointer text-slate hover:text-ink"
+                  : "cursor-not-allowed text-slate opacity-50"
             }`}
           >
             {option.label}

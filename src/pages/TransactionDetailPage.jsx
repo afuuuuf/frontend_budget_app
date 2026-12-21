@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
-import { useTransaction } from "@/hooks/useTransaction";
-import { useSelectedMonth } from "@/hooks/useSelectedMonth";
+import { useTransaction } from "@/hooks/transactions/useTransaction";
+import { useSelectedMonth } from "@/hooks/shared/useSelectedMonth";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";

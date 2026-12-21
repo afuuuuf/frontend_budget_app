@@ -30,6 +30,14 @@ export function getErrorMessage(
   if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
   if (typeof detail?.message === "string") return detail.message;
 
+  // Validation failures arrive as { errors: [{ field, message }] }; show the first one.
+  const fieldMessage = Array.isArray(data?.errors)
+    ? data.errors[0]?.message
+    : null;
+  if (typeof fieldMessage === "string" && fieldMessage.trim()) {
+    return fieldMessage;
+  }
+
   if (status >= 500) {
     return "The server ran into a problem. Please try again in a moment.";
   }

@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { FiPlus } from "react-icons/fi";
 import { ROUTES } from "@/constants/routes";
-import { useBudgets } from "@/hooks/useBudgets";
-import { useSelectedMonth } from "@/hooks/useSelectedMonth";
+import { useBudgets } from "@/hooks/budgets/useBudgets";
+import { useSelectedMonth } from "@/hooks/shared/useSelectedMonth";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
 import { formatMonthName } from "@/utils/timeUtil";
 import { Card } from "@/components/ui/Card";

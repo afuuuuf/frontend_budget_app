@@ -1,8 +1,8 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
-import { useBudgets } from "@/hooks/useBudgets";
-import { useSelectedMonth } from "@/hooks/useSelectedMonth";
-import { useUpdateBudget } from "@/hooks/useUpdateBudget";
+import { useBudgets } from "@/hooks/budgets/useBudgets";
+import { useSelectedMonth } from "@/hooks/shared/useSelectedMonth";
+import { useUpdateBudget } from "@/hooks/budgets/useUpdateBudget";
 import { formatMonthRange } from "@/utils/timeUtil";
 import { Card } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
@@ -10,7 +10,7 @@ import { BudgetEditorForm } from "@/components/forms/BudgetEditorForm";
 import { EditBudgetAside } from "@/components/budgets/EditBudgetAside";
 
 export default function EditBudgetPage() {
-  const { category } = useParams();
+  const { id } = useParams();
   const navigate = useNavigate();
   const { year, month, monthValue } = useSelectedMonth();
 
@@ -19,7 +19,7 @@ export default function EditBudgetPage() {
 
   const backTo = `${ROUTES.budgets}?month=${monthValue}`;
   const goBack = () => navigate(backTo);
-  const budget = budgets?.find((b) => b.category === category);
+  const budget = budgets?.find((b) => b.id === id);
 
   return (
     <div className="space-y-6">
@@ -59,15 +59,21 @@ export default function EditBudgetPage() {
         <BudgetEditorForm
           mode="edit"
           category={budget.category}
+          defaultCycle={budget.budget_cycle}
           defaultAmount={budget.limit.toFixed(2)}
           periodLabel={formatMonthRange(year, month)}
           year={year}
           month={month}
           loading={saving}
           onCancel={goBack}
-          onSubmit={({ amount }) =>
+          onSubmit={({ amount, budget_cycle }) =>
             mutate(
-              { category: budget.category, year, month, amount },
+              {
+                id: budget.id,
+                category: budget.category,
+                amount,
+                budget_cycle,
+              },
               { onSuccess: goBack },
             )
           }

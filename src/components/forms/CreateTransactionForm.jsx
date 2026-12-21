@@ -1,8 +1,8 @@
 import { Controller } from "react-hook-form";
-import { DEFAULT_CURRENCY } from "@/constants/app";
 import { CATEGORIES_BY_FLOW } from "@/constants/categories";
 import { DESCRIPTION_MAX_LENGTH, FLOW_OPTIONS } from "@/constants/transactions";
 import { TRANSACTION_FLOW } from "@/enums";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 import { formatEnumLabel } from "@/utils/enumUtil";
 import { formatFullDate } from "@/utils/timeUtil";
 import { FormField } from "@/components/ui/FormField";
@@ -46,6 +46,7 @@ export function CreateTransactionForm({
     formState: { errors },
   } = form;
 
+  const { currency } = useCurrentUser();
   const flow = watch("transactionFlow");
   const categories = CATEGORIES_BY_FLOW[flow];
   const copy = COPY[flow];
@@ -84,7 +85,7 @@ export function CreateTransactionForm({
             label="Amount"
             htmlFor="amount"
             error={errors.amount?.message}
-            hint={`${DEFAULT_CURRENCY} · ${copy.amountHint}`}
+            hint={`${currency} · ${copy.amountHint}`}
           >
             <AmountInput
               id="amount"

@@ -1,6 +1,7 @@
 import { APP_SLUG } from "@/constants/app";
 
 const TOKEN_KEY = `${APP_SLUG}.access_token`;
+const REFRESH_KEY = `${APP_SLUG}.refresh_token`;
 const USER_KEY = `${APP_SLUG}.user`;
 
 function read(key) {
@@ -30,6 +31,8 @@ function remove(key) {
 export const tokenStorage = {
   get: () => read(TOKEN_KEY),
   set: (token) => write(TOKEN_KEY, token),
+  getRefresh: () => read(REFRESH_KEY),
+  setRefresh: (token) => write(REFRESH_KEY, token),
   getUser() {
     try {
       return JSON.parse(read(USER_KEY));
@@ -40,6 +43,7 @@ export const tokenStorage = {
   setUser: (user) => write(USER_KEY, JSON.stringify(user)),
   clear() {
     remove(TOKEN_KEY);
+    remove(REFRESH_KEY);
     remove(USER_KEY);
   },
 };

@@ -1,11 +1,14 @@
-import { FiBell, FiMenu } from 'react-icons/fi'
-import { useMatches } from 'react-router-dom'
-import { ACCOUNT_LABEL, DEFAULT_CURRENCY } from '@/constants/app'
+import { FiBell, FiMenu } from "react-icons/fi";
+import { useMatches } from "react-router-dom";
+import { ACCOUNT_LABEL } from "@/constants/app";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 
 export function Topbar({ onMenuClick }) {
+  const { currency } = useCurrentUser();
   // Pages set their breadcrumb label with `handle: { title }` in the router.
-  const matches = useMatches()
-  const title = [...matches].reverse().find((m) => m.handle?.title)?.handle.title
+  const matches = useMatches();
+  const title = [...matches].reverse().find((m) => m.handle?.title)
+    ?.handle.title;
 
   return (
     <header className="flex h-16 items-center justify-between border-b border-mist bg-surface px-5 sm:px-10">
@@ -26,7 +29,7 @@ export function Topbar({ onMenuClick }) {
 
       <div className="flex items-center gap-5">
         <p className="hidden text-sm text-slate sm:block">
-          {ACCOUNT_LABEL} · {DEFAULT_CURRENCY}
+          {ACCOUNT_LABEL} · {currency}
         </p>
         <button
           type="button"
@@ -37,5 +40,5 @@ export function Topbar({ onMenuClick }) {
         </button>
       </div>
     </header>
-  )
+  );
 }

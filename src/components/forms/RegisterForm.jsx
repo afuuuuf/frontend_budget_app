@@ -4,9 +4,11 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { FiCheckCircle, FiMail } from "react-icons/fi";
 import { registerSchema } from "@/schemas/authSchemas";
 import { ROUTES } from "@/constants/routes";
+import { DEFAULT_CURRENCY, CURRENCIES } from "@/constants/currencies";
 import { FormField } from "@/components/ui/FormField";
 import { Input } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
+import { CategorySelect } from "@/components/ui/CategorySelect";
 import { Button } from "@/components/ui/Button";
 
 export function RegisterForm({ onSubmit, loading }) {
@@ -18,7 +20,15 @@ export function RegisterForm({ onSubmit, loading }) {
   } = useForm({
     resolver: zodResolver(registerSchema),
     mode: "onTouched",
-    defaultValues: { email: "", password: "", confirmPassword: "" },
+    defaultValues: {
+      email: "",
+      username: "",
+      firstName: "",
+      lastName: "",
+      currency: DEFAULT_CURRENCY,
+      password: "",
+      confirmPassword: "",
+    },
   });
 
   const password = watch("password");
@@ -37,6 +47,60 @@ export function RegisterForm({ onSubmit, loading }) {
           invalid={Boolean(errors.email)}
           adornment={<FiMail size={20} aria-hidden="true" />}
           {...register("email")}
+        />
+      </FormField>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <FormField
+          label="First name"
+          htmlFor="firstName"
+          error={errors.firstName?.message}
+        >
+          <Input
+            id="firstName"
+            autoComplete="given-name"
+            invalid={Boolean(errors.firstName)}
+            {...register("firstName")}
+          />
+        </FormField>
+
+        <FormField
+          label="Last name"
+          htmlFor="lastName"
+          error={errors.lastName?.message}
+        >
+          <Input
+            id="lastName"
+            autoComplete="family-name"
+            invalid={Boolean(errors.lastName)}
+            {...register("lastName")}
+          />
+        </FormField>
+      </div>
+
+      <FormField
+        label="Username"
+        htmlFor="username"
+        error={errors.username?.message}
+      >
+        <Input
+          id="username"
+          autoComplete="username"
+          invalid={Boolean(errors.username)}
+          {...register("username")}
+        />
+      </FormField>
+
+      <FormField
+        label="Currency"
+        htmlFor="currency"
+        error={errors.currency?.message}
+      >
+        <CategorySelect
+          id="currency"
+          options={CURRENCIES}
+          invalid={Boolean(errors.currency)}
+          {...register("currency")}
         />
       </FormField>
 

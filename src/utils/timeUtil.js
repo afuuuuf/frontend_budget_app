@@ -1,4 +1,5 @@
 import { DEFAULT_LOCALE } from "@/constants/app";
+import { MONTHS } from "@/constants/time";
 
 const YYYY_MM_DD_REGEX = /^\d{4}-\d{2}-\d{2}$/; // e.g. 2026-11-04
 const YYYY_MM_REGEX = /^(\d{4})-(0[1-9]|1[0-2])$/; // e.g. 2026-11
@@ -63,9 +64,7 @@ export function formatPeriodRange(year, month, now = new Date()) {
 }
 
 export function getMonthEnum(month) {
-  return new Date(2000, month - 1, 1)
-    .toLocaleString("en-US", { month: "long" })
-    .toUpperCase();
+  return MONTHS[month - 1];
 }
 
 // "Nov 2026"

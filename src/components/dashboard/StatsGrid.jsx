@@ -1,6 +1,7 @@
 import { FiArrowDownLeft, FiArrowUpRight } from "react-icons/fi";
 import { IoWalletOutline } from "react-icons/io5";
-import { ACCOUNT_LABEL, DEFAULT_CURRENCY } from "@/constants/app";
+import { ACCOUNT_LABEL } from "@/constants/app";
+import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
 import { formatCurrency } from "@/utils/moneyUtil";
 import { StatCard } from "@/components/ui/StatCard";
 import { SeedlingIcon } from "@/components/ui/SeedlingIcon";
@@ -14,6 +15,7 @@ function savingsRateCaption({ savingsRate, unspent }) {
 }
 
 export function StatsGrid({ data, periodLabel }) {
+  const { currency } = useCurrentUser();
   const { balance, income, expenses, savingsTransfers, savingsRate } = data;
 
   return (
@@ -28,7 +30,7 @@ export function StatsGrid({ data, periodLabel }) {
             ? `Available after ${formatCurrency(savingsTransfers, { decimals: "auto" })} moved to savings`
             : "Available to spend"
         }
-        footer={`${ACCOUNT_LABEL} · ${DEFAULT_CURRENCY}`}
+        footer={`${ACCOUNT_LABEL} · ${currency}`}
       />
       <StatCard
         label="Total income"

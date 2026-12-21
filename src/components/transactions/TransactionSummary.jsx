@@ -1,15 +1,15 @@
 import { StatCard } from "@/components/ui/StatCard";
 import { formatCurrency } from "@/utils/moneyUtil";
 import { formatPeriodRange } from "@/utils/timeUtil";
-import { getTransactionTotals } from "@/utils/transactionUtil";
 
+// The month's totals come from the dashboard, because the list only holds one page.
 export function TransactionSummary({
-  transactions,
+  income,
+  expenses,
+  savingsTransfers = 0,
   year,
   month,
-  savingsTransfers = 0,
 }) {
-  const { income, expenses } = getTransactionTotals(transactions);
   const money = (amount, options) =>
     formatCurrency(amount, { decimals: "auto", ...options });
 

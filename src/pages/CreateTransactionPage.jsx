@@ -1,9 +1,9 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
 import { TRANSACTION_FLOW } from "@/enums";
-import { useBudgets } from "@/hooks/useBudgets";
-import { useCreateTransaction } from "@/hooks/useCreateTransaction";
-import { useTransactionForm } from "@/hooks/useTransactionForm";
+import { useBudgets } from "@/hooks/budgets/useBudgets";
+import { useCreateTransaction } from "@/hooks/transactions/useCreateTransaction";
+import { useTransactionForm } from "@/hooks/transactions/useTransactionForm";
 import { getCurrentMonth } from "@/utils/timeUtil";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CreateTransactionForm } from "@/components/forms/CreateTransactionForm";

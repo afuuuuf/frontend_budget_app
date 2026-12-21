@@ -7,7 +7,6 @@ export const APP_SUBTAGLINE = "A little clarity. A little more possibility.";
 export const APP_PRIVACY_NOTE = "Your money story stays yours.";
 export const APP_MOTTO = "Small steps. More breathing room.";
 
-export const DEFAULT_CURRENCY = "MYR";
 export const DEFAULT_LOCALE = "en-US";
 // Placeholder until the backend has a notion of multiple accounts.
 export const ACCOUNT_LABEL = "Everyday account";

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "react-router-dom";
 import { ROUTES } from "@/constants/routes";
-import { useBudgets } from "@/hooks/useBudgets";
-import { useCreateBudget } from "@/hooks/useCreateBudget";
+import { useBudgets } from "@/hooks/budgets/useBudgets";
+import { useCreateBudget } from "@/hooks/budgets/useCreateBudget";
 import { getCurrentMonth, formatMonthRange } from "@/utils/timeUtil";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { BudgetEditorForm } from "@/components/forms/BudgetEditorForm";
@@ -9,7 +9,6 @@ import { CreateBudgetAside } from "@/components/budgets/CreateBudgetAside";
 
 export default function CreateBudgetPage() {
   const navigate = useNavigate();
-  // New budgets always apply to the current month.
   const { year, month } = getCurrentMonth();
 
   const { data: budgets = [], isPending } = useBudgets({ year, month });
@@ -47,8 +46,8 @@ export default function CreateBudgetPage() {
           month={month}
           loading={saving}
           onCancel={goBack}
-          onSubmit={({ category, amount }) =>
-            mutate({ category, amount }, { onSuccess: goBack })
+          onSubmit={({ category, amount, budget_cycle }) =>
+            mutate({ category, amount, budget_cycle }, { onSuccess: goBack })
           }
           aside={(values) => (
             <CreateBudgetAside

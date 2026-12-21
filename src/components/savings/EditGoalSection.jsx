@@ -3,8 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { FiTrash2 } from "react-icons/fi";
 import { Card } from "@/components/ui/Card";
 import { ROUTES } from "@/constants/routes";
-import { useGoalForm } from "@/hooks/useGoalForm";
-import { useUpdateSavingsGoal } from "@/hooks/useUpdateSavingsGoal";
+import { useGoalForm } from "@/hooks/savings/useGoalForm";
+import { useUpdateSavingsGoal } from "@/hooks/savings/useUpdateSavingsGoal";
 import { GoalEditorForm } from "@/components/forms/GoalEditorForm";
 import { DeleteGoalDialog } from "@/components/savings/DeleteGoalDialog";
 
@@ -24,7 +24,9 @@ export function EditGoalSection({ goal }) {
         mode="edit"
         loading={isPending}
         onCancel={goToGoal}
-        onSubmit={(values) => mutate({ goal, ...values }, { onSuccess: goToGoal })}
+        onSubmit={(values) =>
+          mutate({ goal, ...values }, { onSuccess: goToGoal })
+        }
       />
 
       <Card className="max-w-2xl sm:p-8">

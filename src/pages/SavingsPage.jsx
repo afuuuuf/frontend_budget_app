@@ -1,8 +1,8 @@
 import { FiPlus, FiRepeat } from "react-icons/fi";
 import { ROUTES } from "@/constants/routes";
 import { SAVINGS_STATUS } from "@/enums";
-import { useSavingsGoals } from "@/hooks/useSavingsGoals";
-import { useMonthlyContributions } from "@/hooks/useMonthlyContributions";
+import { useSavingsGoals } from "@/hooks/savings/useSavingsGoals";
+import { useMonthlyContributions } from "@/hooks/savings/useMonthlyContributions";
 import { getErrorMessage } from "@/utils/errorMessageUtil";
 import { getSavingsTotals } from "@/utils/savingsUtil";
 import { formatMonthName, getCurrentMonth } from "@/utils/timeUtil";
@@ -21,7 +21,13 @@ export default function SavingsPage() {
   const { year, month } = getCurrentMonth();
   const monthName = formatMonthName(year, month);
 
-  const { data, isPending: goalsPending, isError, error, refetch } = useSavingsGoals();
+  const {
+    data,
+    isPending: goalsPending,
+    isError,
+    error,
+    refetch,
+  } = useSavingsGoals();
   const goals = data ?? NO_GOALS;
   const monthly = useMonthlyContributions(goals, year, month);
 
@@ -43,7 +49,11 @@ export default function SavingsPage() {
       </PageHeader>
 
       {isPending && !isError && (
-        <div role="status" aria-label="Loading your savings" className="space-y-6">
+        <div
+          role="status"
+          aria-label="Loading your savings"
+          className="space-y-6"
+        >
           <div className="grid gap-4 md:grid-cols-2">
             <Skeleton className="h-[170px]" />
             <Skeleton className="h-[170px]" />
@@ -73,9 +83,7 @@ export default function SavingsPage() {
       {!isPending && !isError && goals.length === 0 && (
         <Card className="text-center">
           <h2 className="text-xl font-medium text-ink">No savings goals yet</h2>
-          <p className="mt-2 text-slate">
-            Start with a wish. Make it a plan.
-          </p>
+          <p className="mt-2 text-slate">Start with a wish. Make it a plan.</p>
           <LinkButton to={ROUTES.savingsNew} icon={FiPlus} className="mt-5">
             Create savings goal
           </LinkButton>
