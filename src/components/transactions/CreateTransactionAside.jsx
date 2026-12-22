@@ -2,7 +2,7 @@ import { FiArrowDownLeft } from "react-icons/fi";
 import { Card } from "@/components/ui/Card";
 import { Callout } from "@/components/ui/Callout";
 import { ProgressBar } from "@/components/ui/ProgressBar";
-import { getCategoryIcon, INCOME_CATEGORIES } from "@/constants/categories";
+import { getCategoryIcon } from "@/constants/categories";
 import { TRANSACTION_FLOW } from "@/enums";
 import { formatCurrency, parseMoneyInput } from "@/utils/moneyUtil";
 import { formatEnumLabel } from "@/utils/enumUtil";
@@ -11,8 +11,6 @@ import { formatMonthName, formatMonthYear } from "@/utils/timeUtil";
 
 const money = (amount, options) =>
   formatCurrency(amount, { decimals: "auto", ...options });
-
-const listFormat = new Intl.ListFormat("en-GB", { type: "conjunction" });
 
 function BudgetImpactCard({ budget, amount, year, month }) {
   const { ratio, status, remaining } = getBudgetStatus(budget);
@@ -37,7 +35,11 @@ function BudgetImpactCard({ budget, amount, year, month }) {
         </span>
       </div>
       <div className="mt-3">
-        <ProgressBar ratio={ratio} status={status} label={`${label} budget used`} />
+        <ProgressBar
+          ratio={ratio}
+          status={status}
+          label={`${label} budget used`}
+        />
       </div>
 
       <dl className="mt-5 divide-y divide-mist border-t border-mist text-sm [&>div]:flex [&>div]:justify-between [&>div]:py-3">
@@ -84,14 +86,14 @@ function ExpenseAside({ category, amount, budgets, year, month }) {
 }
 
 function IncomeAside({ amount }) {
-  const categories = listFormat.format(
-    INCOME_CATEGORIES.map((category) => formatEnumLabel(category)),
-  );
-
   return (
     <>
       <section className="rounded-2xl bg-primary/10 p-6">
-        <FiArrowDownLeft aria-hidden="true" size={20} className="text-primary" />
+        <FiArrowDownLeft
+          aria-hidden="true"
+          size={20}
+          className="text-primary"
+        />
         <h2 className="mt-8 text-2xl font-medium leading-snug text-ink">
           Income to your everyday
         </h2>
@@ -106,10 +108,6 @@ function IncomeAside({ amount }) {
           </dd>
         </dl>
       </section>
-      <Callout>
-        Categories change with transaction type. Only {categories} are
-        available for income.
-      </Callout>
     </>
   );
 }
