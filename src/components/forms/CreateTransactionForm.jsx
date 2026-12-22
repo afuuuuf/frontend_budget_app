@@ -1,5 +1,5 @@
 import { Controller } from "react-hook-form";
-import { CATEGORIES_BY_FLOW } from "@/constants/categories";
+import { ALL_CATEGORIES } from "@/constants/categories";
 import { DESCRIPTION_MAX_LENGTH, FLOW_OPTIONS } from "@/constants/transactions";
 import { TRANSACTION_FLOW } from "@/enums";
 import { useCurrentUser } from "@/hooks/auth/useCurrentUser";
@@ -17,18 +17,17 @@ const COPY = {
   [TRANSACTION_FLOW.EXPENSE]: {
     submit: "Add expense",
     amountHint: "Expense from your everyday account",
-    categoryHint: (count) => `${count} fixed expense categories`,
   },
   [TRANSACTION_FLOW.INCOME]: {
     submit: "Add income",
     amountHint: "Income to your everyday account",
-    categoryHint: (count) =>
-      `Only the ${count} fixed income categories are shown.`,
   },
 };
 
-const toOptions = (categories) =>
-  categories.map((value) => ({ value, label: formatEnumLabel(value) }));
+const CATEGORY_OPTIONS = ALL_CATEGORIES.map((value) => ({
+  value,
+  label: formatEnumLabel(value),
+}));
 
 export function CreateTransactionForm({
   form,
@@ -41,14 +40,12 @@ export function CreateTransactionForm({
     control,
     register,
     handleSubmit,
-    setValue,
     watch,
     formState: { errors },
   } = form;
 
   const { currency } = useCurrentUser();
   const flow = watch("transactionFlow");
-  const categories = CATEGORIES_BY_FLOW[flow];
   const copy = COPY[flow];
 
   return (
@@ -71,11 +68,7 @@ export function CreateTransactionForm({
                   label="Transaction type"
                   options={FLOW_OPTIONS}
                   value={field.value}
-                  onChange={(nextFlow) => {
-                    field.onChange(nextFlow);
-                    // Categories belong to a type, so start over from that type's first one.
-                    setValue("category", CATEGORIES_BY_FLOW[nextFlow][0]);
-                  }}
+                  onChange={field.onChange}
                 />
               )}
             />
@@ -99,7 +92,7 @@ export function CreateTransactionForm({
               label="Category"
               htmlFor="category"
               error={errors.category?.message}
-              hint={copy.categoryHint(categories.length)}
+              hint="Pick any category, whatever the type."
             >
               <Controller
                 name="category"
@@ -108,7 +101,7 @@ export function CreateTransactionForm({
                   <CategorySelect
                     {...field}
                     id="category"
-                    options={toOptions(categories)}
+                    options={CATEGORY_OPTIONS}
                     invalid={Boolean(errors.category)}
                   />
                 )}
