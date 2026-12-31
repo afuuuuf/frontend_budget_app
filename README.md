@@ -15,10 +15,9 @@ npm run build    # outputs to dist/
 
 Put these in `.env` (not committed). Vite bakes them in at build time.
 
-| Name            | Purpose          |
-| --------------- | ---------------- |
-| `VITE_API_URL`  | Backend base URL |
-| `VITE_APP_NAME` | App name         |
+| Name           | Purpose          |
+| -------------- | ---------------- |
+| `VITE_API_URL` | Backend base URL |
 
 ## Deployment
 
